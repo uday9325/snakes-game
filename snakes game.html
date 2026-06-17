@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake and Ladders</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f4f4f4;
+}
+
+#board{
+    display:grid;
+    grid-template-columns: repeat(10,50px);
+    width:500px;
+    margin:20px auto;
+}
+
+.cell{
+    width:50px;
+    height:50px;
+    border:1px solid #000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    background:white;
+}
+
+.player1{
+    background:red !important;
+    color:white;
+}
+
+.player2{
+    background:blue !important;
+    color:white;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<h1> Snakes and Ladders 🪜</h1>
+
+<div id="board"></div>
+
+<h2 id="status">Player 1 Turn</h2>
+
+<button onclick="rollDice()">Roll Dice</button>
+
+<script>
+const board = document.getElementById("board");
+
+for(let i=100;i>=1;i--){
+    let cell=document.createElement("div");
+    cell.classList.add("cell");
+    cell.id="cell-"+i;
+    cell.innerText=i;
+    board.appendChild(cell);
+}
+
+let player1=1;
+let player2=1;
+let turn=1;
+
+// Snakes
+const snakes={
+    99:54,
+    70:55,
+    52:42,
+    25:2,
+    95:72
+};
+
+// Ladders
+const ladders={
+    6:25,
+    11:40,
+    60:85,
+    46:90,
+    17:69
+};
+
+function updateBoard(){
+
+    document.querySelectorAll(".cell").forEach(c=>{
+        c.classList.remove("player1","player2");
+    });
+
+    document.getElementById("cell-"+player1)
+        .classList.add("player1");
+
+    document.getElementById("cell-"+player2)
+        .classList.add("player2");
+}
+
+updateBoard();
+
+function rollDice(){
+
+    let dice=Math.floor(Math.random()*6)+1;
+
+    if(turn===1){
+
+        player1 += dice;
+
+        if(player1>100) player1-=dice;
+
+        if(snakes[player1]) player1=snakes[player1];
+        if(ladders[player1]) player1=ladders[player1];
+
+        if(player1===100){
+            alert(" Player 1 Wins!");
+            location.reload();
+        }
+
+        turn=2;
+        document.getElementById("status").innerText=
+        "Player 2 Turn | Dice: "+dice;
+
+    }else{
+
+        player2 += dice;
+
+        if(player2>100) player2-=dice;
+
+        if(snakes[player2]) player2=snakes[player2];
+        if(ladders[player2]) player2=ladders[player2];
+
+        if(player2===100){
+            alert(" Player 2 Wins!");
+            location.reload();
+        }
+
+        turn=1;
+        document.getElementById("status").innerText=
+        "Player 1 Turn | Dice: "+dice;
+    }
+
+    updateBoard();
+}
+</script>
+
+</body>
+</html>
